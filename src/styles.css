@@ -227,8 +227,8 @@
 .header-logo {
   position: relative;
   display: block;
-  width: 4.31rem;
-  height: 2.59rem;
+  width: 5.82rem;
+  height: 3.50rem;
   transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .header-logo-odd {
@@ -255,7 +255,7 @@
     opacity 0.4s ease;
   filter: drop-shadow(0 0 6px oklch(88% 0.21 128 / 45%));
 }
-.is-scrolled .header-logo { height: 1.32rem; }
+.is-scrolled .header-logo { height: 1.78rem; }
 .is-scrolled .header-logo-odd { transform: scale(1.2); }
 .is-scrolled .header-logo-vantage {
   transform: translateY(-32%) scale(0.18);
@@ -269,8 +269,8 @@
   z-index: 30;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.81rem;
+  height: 2.81rem;
   border-radius: 999px;
   color: var(--color-muted-foreground);
   border: 1px solid oklch(100% 0 0 / 18%);
@@ -732,10 +732,11 @@
   opacity: 0;
   transform: translateY(var(--rise)) scale(0.985);
   filter: blur(8px);
+  will-change: transform, opacity, filter;
   transition:
-    opacity 0.7s ease,
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.7s ease;
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
 }
 .beat.is-in {
   opacity: 1;
@@ -1346,7 +1347,8 @@
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal-on-scroll.is-visible {
   opacity: 1;
@@ -1361,7 +1363,8 @@
 .slide-up-reveal {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .slide-up-reveal.is-visible {
   opacity: 1;
@@ -1536,6 +1539,10 @@
 /* --- Splash reverse playback (.is-reversing set by the gate at 8s) ---
    Every entrance runs backwards: fill drains, pitch undraws in reverse
    order, runners/corners retract, logo blurs out to complete black. */
+.splash-cine.is-reversing {
+  background: transparent;
+  transition: background 1.2s ease;
+}
 .splash-cine.is-reversing .splash-odd-act { animation: splash-odd-rev 1.2s ease both; }
 @keyframes splash-odd-rev { to { opacity: 0; filter: blur(6px); } }
 .splash-cine.is-reversing .splash-blackout { animation: splash-blackout-rev 1.2s ease both; }
@@ -1830,6 +1837,41 @@
   .amp-dock, .amp-nav, .amp-thumb, .amp-ai, .amp-tab, .amp-vantage { transition: none; }
 }
 
+/* --- Jelly swipe effect on bottom nav --- */
+.jelly-active.jelly-up { transform: scaleY(0.94) scaleX(1.04); }
+.jelly-active.jelly-down { transform: scaleY(1.06) scaleX(0.96); }
+.jelly-active.jelly-left { transform: scaleX(0.94) scaleY(1.04); }
+.jelly-active.jelly-right { transform: scaleX(1.06) scaleY(0.96); }
+.jelly-active { transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+
+/* Page location name shown during swipe, fades in then out. */
+.dock-loc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 30%, transparent);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+  filter: blur(4px);
+}
+.dock-loc--show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  filter: blur(0);
+}
+
 /* --- Match intelligence detail sheet --- */
 .intel-backdrop {
   animation: odd-fade 0.25s ease both;
@@ -1898,6 +1940,74 @@
 
 /* Long landing sections render lazily off-screen. */
 .landing-section { content-visibility: auto; contain-intrinsic-size: auto 36rem; }
+
+/* --- Hero pill notification panel --- */
+.hero-pill {
+  position: relative;
+  width: calc(100% - 20%); /* 10% spacing on both sides */
+  margin: 0 auto;
+  height: 4.2rem;
+  overflow: hidden;
+  transition:
+    height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-pill--active {
+  height: 4.62rem; /* +10% */
+  width: calc(95% - 20%); /* extra -5% width */
+}
+.hero-pill-notify {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, pointer-events 0.3s ease;
+}
+.hero-pill-notify--show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hero-pill-notify--hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-pill-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+.hero-pill--active .hero-pill-content {
+  transform: translateY(-1.1rem);
+  opacity: 0.55;
+}
+.hero-pill-odd-logo,
+.hero-pill-advantage-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+.hero-pill-odd-logo {
+  z-index: 5;
+  transform: translate(-50%, -50%) scale(1);
+}
+.hero-pill-advantage-logo {
+  z-index: 4;
+  opacity: 0;
+  transform: translate(-50%, 40%) scale(0.85);
+}
+.hero-pill--active .hero-pill-odd-logo {
+  transform: translate(-50%, -130%) scale(1.05); /* rolls up out of view */
+}
+.hero-pill--active .hero-pill-advantage-logo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1); /* rolls in from below */
+}
 
 
 /* ============================================================================

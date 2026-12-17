@@ -27,6 +27,9 @@ function Splash() {
       : reduced
         ? SPLASH_REDUCED_MS
         : SPLASH_DURATION_MS;
+    // Play the full splash (Apollo -> black -> ODD -> disassembly).
+    // Navigate at the START of reverse/disassembly so the target page
+    // fades in simultaneously with the splash exiting — no blank gap.
     const id = window.setTimeout(() => {
       sessionStorage.setItem("odd-splash", "1");
       markSplashShown();

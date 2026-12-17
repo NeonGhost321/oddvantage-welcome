@@ -100,14 +100,14 @@ export function Shell({
           aria-label="Menu — all pages"
           className="float-btn float-btn-left press"
         >
-          <LayoutGrid className="size-3" />
+          <LayoutGrid className="size-[0.94rem]" />
         </Link>
         <Link
           to="/profile"
           aria-label="Profile"
           className="float-btn float-btn-right press"
         >
-          <User className="size-3" />
+          <User className="size-[0.94rem]" />
         </Link>
 
         <main className="px-5 py-6">{children}</main>

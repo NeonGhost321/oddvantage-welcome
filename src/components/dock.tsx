@@ -8,6 +8,7 @@
  *  - shrink on scroll down, expand on scroll up
  *  - swipe left/up = next page, right/down = previous page
  *  - hold the shrunk pill for 2 seconds to open the chatbot
+ *  - jelly swipe deformation + page location name during swipe
  *
  * Real routes (/feed, /home, /research) and the app's Assistant power the
  * behaviour so it is fully functional, not a static mock.
@@ -64,6 +65,9 @@ export function GlassDock() {
   const [shrunk, setShrunk] = useState(false);
   const [holding, setHolding] = useState(false);
   const [chat, setChat] = useState(false);
+  const [jellyDir, setJellyDir] = useState<"up" | "down" | "left" | "right" | null>(null);
+  const [jellyActive, setJellyActive] = useState(false);
+  const [locName, setLocName] = useState("");
 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const thumbRef = useRef<HTMLSpanElement>(null);
@@ -71,6 +75,7 @@ export function GlassDock() {
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const held = useRef(false);
   const suppressClick = useRef(false);
+  const jellyTimer = useRef<number | null>(null);
 
   const activeIndex = Math.max(
     0,
@@ -119,6 +124,7 @@ export function GlassDock() {
   useEffect(() => {
     return () => {
       if (holdTimer.current) window.clearTimeout(holdTimer.current);
+      if (jellyTimer.current) window.clearTimeout(jellyTimer.current);
     };
   }, []);
 
@@ -162,13 +168,44 @@ export function GlassDock() {
       return;
     }
     suppressClick.current = true;
-    if (Math.abs(dx) > Math.abs(dy)) show(activeIndex + (dx < 0 ? 1 : -1));
-    else show(activeIndex + (dy < 0 ? 1 : -1));
+
+    // Determine swipe direction and trigger jelly effect.
+    if (Math.abs(dx) > Math.abs(dy)) {
+      // Horizontal swipe
+      setJellyDir(dx < 0 ? "left" : "right");
+      setLocName(
+        dx < 0
+          ? ITEMS[(activeIndex + 1) % ITEMS.length]?.label ?? ""
+          : ITEMS[(activeIndex - 1 + ITEMS.length) % ITEMS.length]?.label ?? "",
+      );
+      show(activeIndex + (dx < 0 ? 1 : -1));
+    } else {
+      // Vertical swipe
+      setJellyDir(dy < 0 ? "up" : "down");
+      setLocName(
+        dy < 0
+          ? ITEMS[(activeIndex + 1) % ITEMS.length]?.label ?? ""
+          : ITEMS[(activeIndex - 1 + ITEMS.length) % ITEMS.length]?.label ?? "",
+      );
+      show(activeIndex + (dy < 0 ? 1 : -1));
+    }
+
+    setJellyActive(true);
+    if (jellyTimer.current) window.clearTimeout(jellyTimer.current);
+    jellyTimer.current = window.setTimeout(() => {
+      setJellyActive(false);
+      setJellyDir(null);
+      setLocName("");
+    }, 500);
   }
 
   function onPointerCancel() {
     if (holdTimer.current) window.clearTimeout(holdTimer.current);
+    if (jellyTimer.current) window.clearTimeout(jellyTimer.current);
     setHolding(false);
+    setJellyActive(false);
+    setJellyDir(null);
+    setLocName("");
     pointer.current = null;
   }
 
@@ -176,7 +213,12 @@ export function GlassDock() {
     <>
       <div className={cn("amp-dock", shrunk && "is-shrunk")} data-onboard="dock">
         <nav
-          className={cn("amp-nav amp-glass", holding && "is-holding")}
+          className={cn(
+            "amp-nav amp-glass",
+            holding && "is-holding",
+            jellyActive && "jelly-active",
+            jellyDir && `jelly-${jellyDir}`,
+          )}
           aria-label={shrunk ? "Primary. Hold to open the assistant" : "Primary"}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
@@ -214,6 +256,12 @@ export function GlassDock() {
             <img src={asset("vantage-only.png")} alt="" className="amp-vantage-img" />
           </span>
         </nav>
+        {/* Page location name shown during swipe, fades back out. */}
+        {locName && (
+          <span className={cn("dock-loc", jellyActive && "dock-loc--show")} aria-hidden="true">
+            {locName}
+          </span>
+        )}
       </div>
       {chat && <Assistant presentation="screen" onClose={() => setChat(false)} />}
     </>
