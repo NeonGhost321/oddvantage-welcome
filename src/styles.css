@@ -2071,11 +2071,39 @@
   box-shadow: 0 22px 44px -18px oklch(0% 0 0 / 85%), 0 1px 0 oklch(100% 0 0 / 5%) inset;
   animation: wl-notch-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
   z-index: 3;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.4s ease;
+  will-change: transform, opacity, width;
 }
 @keyframes wl-notch-in {
   from { transform: translate(-50%, -115%); opacity: 0; }
   to { transform: translate(-50%, 0); opacity: 1; }
 }
+
+/* Mobile: reduce notch width by 15% on both left/right edges (scale 0.85). */
+@media (max-width: 640px) {
+  .wl-notch--scale-0.85 {
+    width: calc(96vw - 16%);
+    max-width: calc(32rem * 0.85);
+    padding-inline: calc(0.85rem * 0.85);
+  }
+}
+
+/* Scroll down: notch retracts toward top edge, gradually disappearing. */
+.wl-notch--retracted {
+  transform: translateX(-50%) translateY(-120%) scale(0.92);
+  opacity: 0;
+}
+
+/* Fully hidden state. */
+.wl-notch--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .wl-notch-links { display: flex; align-items: center; gap: clamp(0.75rem, 2.4vw, 1.7rem); }
 .wl-notch-links a {
   font-size: 0.67rem;
@@ -2192,4 +2220,60 @@
     animation: none !important;
   }
 }
+
+/* --- START page --- */
+.start {
+  position: relative;
+  overflow: hidden;
+}
+.start-aurora {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(58% 48% at 28% 36%, oklch(40% 0.15 215 / 58%), transparent 70%),
+    radial-gradient(46% 40% at 70% 28%, oklch(32% 0.13 228 / 62%), transparent 72%),
+    radial-gradient(72% 56% at 52% 74%, oklch(22% 0.1 232 / 72%), transparent 75%),
+    radial-gradient(35% 28% at 55% 45%, oklch(46% 0.12 210 / 18%), transparent 70%),
+    linear-gradient(180deg, #071a2a 0%, #040e19 50%, #01060c 100%);
+  filter: saturate(1.1);
+  animation: wl-aurora-drift 18s ease-in-out infinite alternate;
+}
+.start-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 92% at 50% 42%, transparent 40%, oklch(0% 0 0 / 58%) 100%),
+    linear-gradient(180deg, oklch(0% 0 0 / 18%) 0%, transparent 22%, transparent 78%, oklch(0% 0 0 / 35%) 100%);
+}
+.start-logo {
+  width: clamp(12rem, 50vw, 22rem);
+  animation: start-logo-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes start-logo-in {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.start-tagline {
+  animation: start-fade-in 1s ease 0.3s both;
+}
+.start-cta {
+  animation: start-fade-in 1s ease 0.5s both;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+.start-cta:hover {
+  border-color: oklch(100% 0 0 / 35%);
+  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
+  transform: translateY(-2px);
+}
+.start-cta:active {
+  transform: scale(0.97);
+}
+.start-hint {
+  animation: start-fade-in 1s ease 0.8s both;
+}
+@keyframes start-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 
