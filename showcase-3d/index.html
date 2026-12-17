@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ODD-Vantage — See beyond the odds</title>
+    <meta
+      name="description"
+      content="ODD-Vantage is a sports intelligence app: form, injuries and market prices in one clear picture, with uncertainty in plain sight. No guaranteed wins."
+    />
+    <meta name="theme-color" content="#0c0e12" />
+    <script>
+      // Resolve the stored/system theme before paint so light users never see a dark flash.
+      (function () {
+        try {
+          var t = localStorage.getItem("oddvantage.theme");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          document.documentElement.dataset.theme = t;
+          document.documentElement.style.colorScheme = t;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "light" ? "#f4f5f7" : "#0c0e12");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/odd-mark.png" />
+    <link rel="apple-touch-icon" href="/odd-mark.png" />
+    <meta property="og:title" content="ODD-Vantage — See beyond the odds" />
+    <meta
+      property="og:description"
+      content="Sports intelligence with uncertainty in plain sight. Predictions, slip analysis and research in one app."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+.node_modules.lock
+
+# build output & caches
+.tanstack/
+.nitro/
+.vercel/
+.output/
+dist/
+build/
+*.tsbuildinfo
+
+# local env / generated runtime config
+.env
+.env.*
+!.env.example
+.grok/app-env.json
+
+# heavy local artefacts (kept out of git)
+artifacts/
+screenshots/
+attachments/
+public/downloads/
+data/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.vercel
+.env*

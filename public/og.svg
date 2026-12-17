@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0f" />
+      <stop offset="100%" stop-color="#16181c" />
+    </linearGradient>
+    <linearGradient id="odd-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8e8ea" />
+      <stop offset="50%" stop-color="#a8a8ac" />
+      <stop offset="100%" stop-color="#5a5a60" />
+    </linearGradient>
+    <filter id="vantage-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="vantage-neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ccff00" />
+      <stop offset="50%" stop-color="#b4f551" />
+      <stop offset="100%" stop-color="#ccff00" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle pitch grid -->
+  <pattern id="grid" width="60" height="60" patternType="userSpaceOnUse">
+    <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  </pattern>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Corner pitch markers -->
+  <g fill="#b4f551" opacity="0.4">
+    <circle cx="60" cy="60" r="4" />
+    <circle cx="1140" cy="60" r="4" />
+    <circle cx="60" cy="570" r="4" />
+    <circle cx="1140" cy="570" r="4" />
+    <circle cx="600" cy="60" r="4" />
+    <circle cx="600" cy="570" r="4" />
+  </g>
+
+  <!-- "odd" wordmark in silver/chrome -->
+  <text
+    x="600" y="290"
+    font-family="Archivo, Inter Tight, sans-serif"
+    font-size="72"
+    font-weight="900"
+    fill="url(#odd-chrome)"
+    text-anchor="middle"
+    letter-spacing="-0.03em"
+  >
+    o d d
+  </text>
+
+  <!-- "Vantage" wordmark in lime green neon script -->
+  <text
+    x="600" y="400"
+    font-family="Kaushan Script, cursive"
+    font-size="76"
+    fill="url(#vantage-neon)"
+    text-anchor="middle"
+    filter="url(#vantage-glow)"
+  >
+    Vantage
+  </text>
+
+  <!-- Title -->
+  <text x="420" y="180" font-family="Archivo, Inter Tight, sans-serif" font-size="44" font-weight="700" fill="#ffffff">ODD-Vantage</text>
+  <text x="420" y="230" font-family="Inter Tight, sans-serif" font-size="20" font-weight="500" fill="#9aa3ad">AI sports prediction &amp; research</text>
+  <text x="420" y="265" font-family="Inter Tight, sans-serif" font-size="16" font-weight="500" fill="#6b7380">Model probability vs market price</text>
+
+  <!-- Divider -->
+  <line x1="420" y1="300" x2="1120" y2="300" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <!-- Stats -->
+  <text x="420" y="350" font-family="Inter Tight, sans-serif" font-size="13" font-weight="600" fill="#9aa3ad" letter-spacing="0.1em">65,736 MATCHES</text>
+  <text x="420" y="375" font-family="Archivo, sans-serif" font-size="32" font-weight="700" fill="#ffffff">10 SEASONS</text>
+  <text x="620" y="375" font-family="Archivo, sans-serif" font-size="32" font-weight="700" fill="#ffffff">20 LEAGUES</text>
+  <text x="820" y="375" font-family="Archivo, sans-serif" font-size="32" font-weight="700" fill="#ffffff">1X2 MODEL</text>
+
+  <!-- CTA -->
+  <rect x="420" y="430" width="320" height="52" fill="url(#vantage-neon)" rx="26"/>
+  <text x="580" y="462" font-family="Archivo, Inter Tight, sans-serif" font-size="18" font-weight="700" fill="#0a0a0f" text-anchor="middle">Explore the model</text>
+
+  <!-- Bottom disclaimer -->
+  <text x="420" y="580" font-family="Inter Tight, sans-serif" font-size="11" font-weight="500" fill="#6b7380">Research data only — not a tip. 18+.</text>
+  <text x="1120" y="580" font-family="Inter Tight, sans-serif" font-size="11" font-weight="500" fill="#6b7380" text-anchor="end">Odds may vary</text>
+</svg>

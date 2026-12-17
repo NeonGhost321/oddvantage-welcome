@@ -1,0 +1,13 @@
+{
+  "name": "oddvantage-showcase-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Isolated 3D / liquid-glass landing page for ODD-Vantage. Shares the parent app's installed toolchain instead of installing a second one.",
+  "scripts": {
+    "dev": "node ../node_modules/vite/bin/vite.js --host 0.0.0.0 --port 8090",
+    "build": "node ../node_modules/vite/bin/vite.js build",
+    "preview": "node ../node_modules/vite/bin/vite.js preview --host 0.0.0.0 --port 8090",
+    "typecheck": "node ../node_modules/typescript/bin/tsc --noEmit"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "packet": "oddvantage-live-handoff",
+  "from": "OpenCode (AntiGem sandbox v2.5.1), handoff agent set",
+  "to": "AntiGravity CLI (agy) / any receiving agent",
+  "compiled": "2026-12-12",
+  "project": {
+    "name": "ODD-Vantage (oddvantage-live)",
+    "original": "~/projects/oddvantage-live (Termux), exported 2026-12-11T05:16+01:00, tar 27MB",
+    "sandbox_copy": "AntiGem ~/projects/oddvantage-live",
+    "route_files": 39,
+    "src_files": 116,
+    "sizes": {"src": "820K", "scripts": "244K", "showcase-3d": "801K", "screenshots": "4.6M", "attachments": "17M", "public": "27M incl. generated zip"}
+  },
+  "key_file_md5": {
+    "package.json": "a21448644f9e5d6016da44e6d49393f3",
+    "package-lock.json": "7bedcfc3ab1982b39e9c766834a4a3e2",
+    "vite.config.ts": "12806652308eb7e1fb6ec130bbd9433d",
+    "tsconfig.json": "5bddac98b9ebce31a6165bbe0ccafa0d",
+    "capacitor.config.ts": "b7e4c900673a0a0e51154627e71a7655",
+    ".grok/app-env.json": "fe2d341b984a477bee078f5bc7cf3473",
+    "startup.sh (sandbox-adapted)": "2e9699f9ccc3d899531f42f21ca7a9fe",
+    "scripts/migration-plan.test.mjs (fixed)": "d6fe06a07f10cdda3c207444dca6b8f1"
+  },
+  "gates_VERIFIED": {
+    "install": "npm ci --ignore-scripts: 419 packages exit 0",
+    "tests": "256/256 pass (197 script + 59 TS) after migration-plan.test.mjs fix",
+    "typecheck": "clean (via node explicit; sandbox lacks /usr/bin/env)",
+    "build": "passes, output .vercel/output, migrate skips w/o DATABASE_URL (PGLite fallback)"
+  },
+  "live_state_2026-12-12": {
+    "local": "http://127.0.0.1:8080/ -> 200 VERIFIED",
+    "public_tunnel": "502 DEAD/UNAVAILABLE (sessions cancelled on server restart), re-tunnel required",
+    "visual_smoke": "UNKNOWN (never run: no attached browser / no Chromium)"
+  },
+  "changed_vs_original": [
+    "scripts/migration-plan.test.mjs",
+    "startup.sh"
+  ],
+  "generated_excluded_from_source_zip": ["node_modules", ".vercel/output", "dist", ".output", ".tanstack", "odd-dev.log"],
+  "source_zip": {
+    "path": "/sdcard/Download/oddvantage-live.zip",
+    "files": 322,
+    "bytes": 24966457,
+    "also_served_at": "/downloads/oddvantage-live.zip"
+  },
+  "packet_contents": ["HANDOFF.md", "MANIFEST.json", "SKILL.md", "changed-files/startup.sh", "changed-files/scripts/migration-plan.test.mjs"]
+}

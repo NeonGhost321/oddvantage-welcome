@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <defs>
+    <linearGradient id="odd-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8e8ea" />
+      <stop offset="50%" stop-color="#e8e8ea" />
+      <stop offset="100%" stop-color="#5a5a60" />
+    </linearGradient>
+    <filter id="vantage-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="vantage-neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ccff00" />
+      <stop offset="100%" stop-color="#b4f551" />
+    </linearGradient>
+  </defs>
+  <text x="50%" y="48%" font-family="Archivo, sans-serif" font-size="42" font-weight="900" fill="url(#odd-chrome)" text-anchor="middle" dominant-baseline="middle">o d d</text>
+  <text x="50%" y="78%" font-family="Kaushan Script, cursive" font-size="36" fill="url(#vantage-neon)" text-anchor="middle" dominant-baseline="middle" filter="url(#vantage-glow)">Vantage</text>
+</svg>
