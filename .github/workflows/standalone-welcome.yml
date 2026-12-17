@@ -1,10 +1,8 @@
 name: Deploy standalone welcome preview
 
-# Separate GitHub Pages site for the standalone cinematic landing.
-# The original app's Pages site (pages.yml) is untouched.
 on:
   push:
-    branches: [standalone]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: standalone-welcome-pages
+  group: pages
   cancel-in-progress: true
 
 jobs:
